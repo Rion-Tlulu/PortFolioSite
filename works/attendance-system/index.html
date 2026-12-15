@@ -10,11 +10,11 @@
     />
     <meta name="theme-color" content="#103b51" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <!-- 公開前に README の手順で正規URLと共有画像URLを絶対URLにする -->
-    <link rel="canonical" href="./" />
-    <meta property="og:url" content="./" />
-    <meta property="og:image" content="../../assets/images/ogp/ogp-attendance.png" />
-    <meta name="twitter:image" content="../../assets/images/ogp/ogp-attendance.png" />
+    <link rel="canonical" href="https://rion-tlulu.github.io/PortFolioSite/works/attendance-system/" />
+    <meta property="og:url" content="https://rion-tlulu.github.io/PortFolioSite/works/attendance-system/" />
+    <meta property="og:image" content="https://rion-tlulu.github.io/PortFolioSite/assets/images/ogp/ogp-attendance.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta name="twitter:image" content="https://rion-tlulu.github.io/PortFolioSite/assets/images/ogp/ogp-attendance.png" />
     <meta property="og:title" content="勤怠管理システム | RION PORTFOLIO" />
     <meta
       property="og:description"
@@ -27,6 +27,7 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="勤怠管理システムの画面イメージ" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@rion_goodday365" />
     <meta name="twitter:title" content="勤怠管理システム | RION PORTFOLIO" />
     <meta
       name="twitter:description"
@@ -208,7 +209,7 @@
         <section id="screens" tabindex="-1">
           <h2>画面イメージ</h2>
           <figure class="detail-figure">
-            <a href="../../assets/images/works/attendance-system/employee_screen.webp" aria-label="社員の打刻ホームの画像を拡大して表示">
+            <a href="../../assets/images/works/attendance-system/employee_screen.webp" data-focus-left="0.17" aria-label="社員の打刻ホームの画像を拡大して表示">
               <img
                 src="../../assets/images/works/attendance-system/employee_screen.webp"
                 alt="打刻ホームの現在時刻、出勤・退勤ボタン、今日の勤務状況。"
@@ -225,7 +226,7 @@
             </figcaption>
           </figure>
           <figure class="detail-figure">
-            <a href="../../assets/images/works/attendance-system/admin_screen.webp" aria-label="管理者の勤怠一覧の画像を拡大して表示">
+            <a href="../../assets/images/works/attendance-system/admin_screen.webp" data-focus-left="0.17" aria-label="管理者の勤怠一覧の画像を拡大して表示">
               <img
                 src="../../assets/images/works/attendance-system/admin_screen.webp"
                 alt="管理画面の申請待ち件数と、社員別の勤務時間・未修正日数の一覧。"
@@ -268,15 +269,21 @@
         </section>
       </article>
       <dialog class="image-preview" aria-labelledby="preview-title">
+        <h2 id="preview-title">画面イメージ</h2>
         <form method="dialog">
-          <h2 id="preview-title">画面イメージ</h2>
-          <button type="button" class="button secondary preview-zoom">原寸表示</button>
-          <button type="submit" class="button" autofocus>
+          <button type="submit" class="preview-close" autofocus>
             <i class="fa-solid fa-xmark" aria-hidden="true"></i>閉じる
           </button>
         </form>
-        <div class="preview-viewport" tabindex="0" role="region" aria-label="拡大画像">
-          <img src="../../assets/images/works/attendance-system/employee_screen.webp" loading="lazy" alt="" />
+        <div class="preview-tools" role="group" aria-label="表示倍率">
+          <button type="button" class="preview-out" aria-label="縮小"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
+          <output aria-label="現在の倍率"></output>
+          <button type="button" class="preview-in" aria-label="拡大"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+          <button type="button" class="preview-fit">全体</button>
+          <button type="button" class="preview-zoom">原寸</button>
+        </div>
+        <div class="preview-viewport" tabindex="0" role="region" aria-label="画面イメージ。拡大時はスワイプ、ドラッグ、矢印キーで移動できます">
+          <img src="../../assets/images/works/attendance-system/employee_screen.webp" draggable="false" alt="" />
         </div>
       </dialog>
       <section class="other-works" aria-labelledby="other-title">
