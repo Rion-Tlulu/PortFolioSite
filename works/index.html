@@ -3,12 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
     <title>Works – 制作実績 | RION PORTFOLIO</title>
     <meta
       name="description"
       content="Rionが開発したWebアプリケーションの制作実績一覧。作品画像から目的、技術、実装の工夫を確認できます。"
     />
-    <meta name="theme-color" content="#103b51" />
+    <meta name="theme-color" content="#091e2a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#103b51" media="(prefers-color-scheme: light)" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="canonical" href="https://rion-tlulu.github.io/PortFolioSite/works/" />
     <meta property="og:url" content="https://rion-tlulu.github.io/PortFolioSite/works/" />
@@ -63,6 +65,7 @@
     <script src="../assets/js/main.js" defer></script>
   </head>
   <body>
+    <script src="../assets/js/loader.js" fetchpriority="high"></script>
     <!-- 共通ヘッダー（SNS・ナビゲーション） -->
 
     <a class="skip-link" tabindex="0" href="#main">本文へ移動</a>
