@@ -513,6 +513,11 @@ figcaption {
   height: 100%;
   object-fit: contain;
 }
+.slide-phones {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 1.5% 7%;
+  gap: 2%;
+}
 .slide-responsive {
   grid-template: minmax(0, 1fr) / minmax(0, 1fr) auto minmax(0, 1fr);
   gap: 1.25rem;
@@ -1166,6 +1171,34 @@ summary::-webkit-details-marker {
 .detail-figure figcaption {
   text-align: left;
   font-size: 1rem;
+}
+.mobile-screens {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-top: 2rem;
+}
+.mobile-screens .detail-figure {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 1rem;
+  margin: 0 auto;
+  max-width: 390px;
+}
+/* スマホ画面の下部ナビに重ならないよう、拡大アイコンは見出しの横に置く。 */
+.mobile-screens .zoom-icon {
+  right: 0;
+  bottom: -3.3rem;
+}
+.mobile-screens strong {
+  padding-right: 2.8rem;
+  min-height: 2.3rem;
+}
+@container (max-width: 44rem) {
+  .mobile-screens {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
 }
 .detail-figure a {
   position: relative;

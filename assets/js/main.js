@@ -114,7 +114,7 @@ function initializeCarousel(root) {
     count.textContent = current + 1 + " / " + slides.length;
     caption.textContent = incoming.dataset.caption;
     if (manual) {
-      const alt = slides[current].querySelector("img").alt;
+      const alt = [...incoming.querySelectorAll("img")].map((image) => image.alt).join("、");
       announcement.textContent =
         current + 1 + " / " + slides.length + "。 " + alt;
     }
