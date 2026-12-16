@@ -46,6 +46,82 @@ img {
   max-width: 100%;
   height: auto;
 }
+
+/* ローディング画面 */
+.site-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: clamp(1rem, 4vh, 2.25rem);
+  color: white;
+  background:
+    radial-gradient(circle, #b3edf51a 1px, transparent 1.25px) center / 24px 24px,
+    radial-gradient(ellipse at 50% 40%, #15566b, #092639 75%);
+  touch-action: none;
+}
+.loader-art {
+  width: min(88vw, 126vh, 54rem);
+  aspect-ratio: 2;
+  overflow: hidden;
+  border-radius: clamp(1rem, 2vw, 1.5rem);
+}
+.loader-art:not(:empty) {
+  box-shadow: 0 0 0 1px #ffffff40, 0 18px 48px #04172566;
+}
+/* GIF下端の小さな文字は枠の外に出し、画面サイズに合わせて別に表示する。 */
+.loader-art img {
+  width: 100%;
+  height: 111%;
+  object-fit: cover;
+  object-position: 60% top;
+}
+@media (max-aspect-ratio: 4/5) {
+  .loader-art {
+    width: min(90vw, 60svh, 36rem);
+    aspect-ratio: 1;
+  }
+}
+.loader-status {
+  --accent: #77e6d4;
+  font: 700 clamp(1.35rem, 2.2vw, 1.75rem)/1.3 Consolas, monospace;
+  text-align: center;
+  width: 10em;
+  overflow: hidden;
+}
+.loader-status span {
+  color: var(--accent);
+}
+.loader-status::after {
+  content: "";
+  display: block;
+  height: 4px;
+  margin-top: 0.65em;
+  border-radius: 4px;
+  background: linear-gradient(var(--accent) 0 0) left / 40% 100% no-repeat #ffffff30;
+  animation: loader-slide 1s ease-in-out infinite alternate;
+}
+@keyframes loader-slide {
+  to { background-position: right; }
+}
+.loader-credit {
+  position: absolute;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  color: #c1d8e3;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+}
+@media (max-height: 32rem) {
+  .loader-art {
+    max-width: 100svh;
+  }
+  .loader-credit {
+    position: static;
+  }
+}
+
 a {
   color: var(--teal);
   text-decoration-thickness: 0.08em;
@@ -184,7 +260,7 @@ dd {
   background: #ffffff19;
 }
 .brand-fallback {
-  display: grid;
+  display: none;
   place-items: center;
   width: 1.65rem;
   height: 1.65rem;
@@ -193,14 +269,11 @@ dd {
   font-size: 0.72rem;
   font-weight: 800;
 }
-.brand .fa-brands {
+.brands-fallback .brand .fa-brands {
   display: none;
 }
-.fa-ready .brand .fa-brands {
-  display: inline-block;
-}
-.fa-ready .brand-fallback {
-  display: none;
+.brands-fallback .brand-fallback {
+  display: grid;
 }
 .nav-links {
   display: flex;
@@ -224,8 +297,11 @@ dd {
 .nav-links [aria-current] {
   text-decoration: underline;
 }
+.header-inner .nav-links a {
+  gap: 0.4rem;
+}
 .header-inner .nav-links i {
-  display: none;
+  color: #9ce6dd;
 }
 .menu-toggle {
   border: 1px solid #b6c0c4;
@@ -1077,7 +1153,7 @@ summary::-webkit-details-marker {
 .detail-figure a:is(:hover, :focus-visible) .zoom-icon {
   background: var(--teal);
 }
-html:not(.solid-ready) .zoom-icon {
+.solid-fallback .zoom-icon {
   display: none;
 }
 .image-preview {
@@ -1438,10 +1514,8 @@ html:has(.image-preview[open]) {
     border-radius: 0.65rem;
   }
   .header-inner .nav-links i {
-    display: inline-block;
     width: 1.2em;
     text-align: center;
-    color: #9ce6dd;
   }
   .header-inner .nav-links a:is(:hover, [aria-current]) {
     color: var(--navy-deep);
@@ -1525,22 +1599,22 @@ html:has(.image-preview[open]) {
 }
 
 /* Font Awesome の取得前や通信障害時にも操作を識別できるようにする。 */
-html:not(.solid-ready) i.fa-solid {
+.solid-fallback i.fa-solid {
   font-family: system-ui, sans-serif;
   font-style: normal;
   line-height: 1;
 }
-html:not(.solid-ready) .fa-solid::before { content: ""; }
-html:not(.solid-ready) .fa-bars::before { content: "☰"; }
-html:not(.solid-ready) .fa-xmark::before { content: "×"; }
-html:not(.solid-ready) .fa-plus::before { content: "+"; }
-html:not(.solid-ready) .fa-minus::before { content: "−"; }
-html:not(.solid-ready) .fa-pause::before { content: "Ⅱ"; }
-html:not(.solid-ready) .fa-play::before { content: "▶"; }
-html:not(.solid-ready) .fa-chevron-left::before { content: "‹"; }
-html:not(.solid-ready) .fa-chevron-right::before { content: "›"; }
-html:not(.solid-ready) .fa-chevron-down::before { content: "⌄"; }
-html:not(.solid-ready) .fa-arrow-right::before { content: "→"; }
+.solid-fallback .fa-solid::before { content: ""; }
+.solid-fallback .fa-bars::before { content: "☰"; }
+.solid-fallback .fa-xmark::before { content: "×"; }
+.solid-fallback .fa-plus::before { content: "+"; }
+.solid-fallback .fa-minus::before { content: "−"; }
+.solid-fallback .fa-pause::before { content: "Ⅱ"; }
+.solid-fallback .fa-play::before { content: "▶"; }
+.solid-fallback .fa-chevron-left::before { content: "‹"; }
+.solid-fallback .fa-chevron-right::before { content: "›"; }
+.solid-fallback .fa-chevron-down::before { content: "⌄"; }
+.solid-fallback .fa-arrow-right::before { content: "→"; }
 
 @container (max-width: 28rem) {
   .profile-list > div {
